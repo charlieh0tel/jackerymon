@@ -5,22 +5,12 @@ name: web
 # stale data, and the other edges a live daemon cannot show on demand.
 #
 # Separate from ci.yml, which calls the shared Rust workflow, because
-# this needs Node and a browser.  Narrowed to the files that can change
-# what it tests.
+# this needs Node and a browser.  Unfiltered, so it can be a required
+# check: a required check that a path filter skips never reports.
 on:
   push:
     branches: [main]
-    paths:
-      - "crates/jackerymon-cli/src/daemon/web/**"
-      - "crates/jackerymon-cli/tests/browser/**"
-      - "Makefile"
-      - ".github/workflows/web.yml"
   pull_request:
-    paths:
-      - "crates/jackerymon-cli/src/daemon/web/**"
-      - "crates/jackerymon-cli/tests/browser/**"
-      - "Makefile"
-      - ".github/workflows/web.yml"
 
 jobs:
   pages:
