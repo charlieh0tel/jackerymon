@@ -1,0 +1,32 @@
+name: actionlint
+
+# Lints the workflows themselves: expressions, job and step keys, action
+# inputs, and the `run:` scripts through the runner's shellcheck.  The
+# release is pinned and its checksum checked, as the actions are by SHA.
+#
+# Unfiltered, unlike web.yml: it takes seconds, and a check that runs on
+# every PR can be required.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  ACTIONLINT_VERSION: "1.7.12"
+  ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install actionlint
+        run: |
+          tarball="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${tarball}"
+          echo "${ACTIONLINT_SHA256}  ${tarball}" | sha256sum -c -
+          tar xzf "${tarball}" actionlint
+      - name: Lint workflows
+        run: ./actionlint -color
