@@ -13,8 +13,10 @@ permissions: {}
 
 jobs:
   automerge:
+    # github.actor, not the PR's author: once a person pushes to the
+    # branch (a rebase from the UI), fetch-metadata fails rather than skips.
     if: >-
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]' &&
       startsWith(github.head_ref, 'dependabot/github_actions/')
     runs-on: ubuntu-24.04
     permissions:
